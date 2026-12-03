@@ -15,6 +15,7 @@
     {"name":"inst_44BE98A4","path":"rooms/rua_beco/rua_beco.yy",},
     {"name":"inst_5FB36373","path":"rooms/rua_beco/rua_beco.yy",},
     {"name":"inst_5B789C","path":"rooms/rua_beco/rua_beco.yy",},
+    {"name":"inst_12522B57","path":"rooms/rua_beco/rua_beco.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -34,6 +35,7 @@
         {"$GMRInstance":"v4","%Name":"inst_44BE98A4","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_44BE98A4","objectId":{"name":"obj_saida_biblioteca","path":"objects/obj_saida_biblioteca/obj_saida_biblioteca.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":0.11250019,"scaleY":0.546875,"x":392.8,"y":86.0,},
         {"$GMRInstance":"v4","%Name":"inst_5FB36373","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_5FB36373","objectId":{"name":"obj_voltar_rua","path":"objects/obj_voltar_rua/obj_voltar_rua.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":0.5625,"scaleY":0.6875,"x":-2.0,"y":102.0,},
         {"$GMRInstance":"v4","%Name":"inst_5B789C","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_5B789C","objectId":{"name":"obj_marcador_beco","path":"objects/obj_marcador_beco/obj_marcador_beco.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":0.203125,"scaleY":0.328125,"x":127.0,"y":82.5,},
+        {"$GMRInstance":"v4","%Name":"inst_12522B57","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_12522B57","objectId":{"name":"obj_gatilho_arvore","path":"objects/obj_gatilho_arvore/obj_gatilho_arvore.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":359.0,"y":94.0,},
       ],"layers":[],"name":"Instances","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRBackgroundLayer":"","%Name":"Background","animationFPS":30.0,"animationSpeedType":0,"colour":4294967295,"depth":300,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"hspeed":0.0,"htiled":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Background","properties":[],"resourceType":"GMRBackgroundLayer","resourceVersion":"2.0","spriteId":{"name":"spr_ruabeco","path":"sprites/spr_ruabeco/spr_ruabeco.yy",},"stretch":false,"userdefinedAnimFPS":false,"userdefinedDepth":false,"visible":true,"vspeed":0.0,"vtiled":false,"x":0,"y":0,},
   ],
