@@ -1,4 +1,3 @@
-
 /// OBJ_CAIXA_DIALOGO - STEP COMPLETO
 
 // =====================================
@@ -23,6 +22,10 @@ if (!variable_global_exists("lia_ativa")) {
 
 if (!variable_global_exists("lia_concluida")) {
     global.lia_concluida = false;
+}
+
+if (!variable_global_exists("piscada_patio_feita")) {
+    global.piscada_patio_feita = false;
 }
 
 
@@ -67,7 +70,23 @@ if (
             global.caixa_aberta = false;
             global.caixa_texto = "";
 
-            room_goto(rm_patio);
+            // PISCADA NA PRIMEIRA SAIDA PARA O PATIO
+            if (!global.piscada_patio_feita) {
+
+                global.piscada_patio_feita = true;
+
+                var _piscada = instance_create_depth(
+                    0, 0, -100000, obj_piscada
+                );
+
+                _piscada.room_destino = rm_patio;
+
+            } else {
+
+                room_goto(rm_patio);
+
+            }
+
             exit;
         }
     }
