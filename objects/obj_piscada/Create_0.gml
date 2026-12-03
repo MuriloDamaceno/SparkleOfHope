@@ -1,3 +1,8 @@
+// Profundidade correta para desenhar a piscada
+depth = -10000;
+visible = true;
+persistent = true;
+
 // Controle da piscada
 piscada_tempo = 0;
 piscada_duracao = 22;
@@ -6,7 +11,7 @@ piscada_duracao = 22;
 room_destino = noone;
 trocou_room = false;
 
-// Bloqueia a movimentação da Celeste
+// Bloqueia a movimentação
 global.cutscene_bloqueio = true;
 global.indo_para_porta = false;
 global.porta_alvo = noone;
