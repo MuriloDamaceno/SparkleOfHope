@@ -29,6 +29,7 @@
     {"name":"obj_caixa_dialogo","order":4,"path":"objects/obj_caixa_dialogo/obj_caixa_dialogo.yy",},
     {"name":"obj_cama","order":1,"path":"objects/obj_cama/obj_cama.yy",},
     {"name":"obj_carro","order":7,"path":"objects/obj_carro/obj_carro.yy",},
+    {"name":"obj_celeste_cutscene","order":56,"path":"objects/obj_celeste_cutscene/obj_celeste_cutscene.yy",},
     {"name":"obj_cerca","order":1,"path":"objects/obj_cerca/obj_cerca.yy",},
     {"name":"obj_controlador","order":2,"path":"objects/obj_controlador/obj_controlador.yy",},
     {"name":"obj_corredor_planta","order":1,"path":"objects/obj_corredor_planta/obj_corredor_planta.yy",},
