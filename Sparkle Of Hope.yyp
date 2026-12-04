@@ -134,6 +134,7 @@
     {"id":{"name":"portabeco","path":"sprites/portabeco/portabeco.yy",},},
     {"id":{"name":"QuartoCeleste","path":"sprites/QuartoCeleste/QuartoCeleste.yy",},},
     {"id":{"name":"spr_andante","path":"sprites/spr_andante/spr_andante.yy",},},
+    {"id":{"name":"spr_arvore","path":"sprites/spr_arvore/spr_arvore.yy",},},
     {"id":{"name":"spr_beco","path":"sprites/spr_beco/spr_beco.yy",},},
     {"id":{"name":"spr_bibi","path":"sprites/spr_bibi/spr_bibi.yy",},},
     {"id":{"name":"spr_botao_iniciar","path":"sprites/spr_botao_iniciar/spr_botao_iniciar.yy",},},
