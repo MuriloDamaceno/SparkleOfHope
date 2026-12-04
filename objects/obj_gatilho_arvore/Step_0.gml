@@ -11,7 +11,10 @@ if (!variable_global_exists("cutscene_bloqueio")) {
 if (room != rua_beco) exit;
 if (!instance_exists(obj_jogador)) exit;
 
-// ETAPA 0 - Detecta a chegada da Celeste
+
+// =====================================
+// ETAPA 0 - CHEGADA DA CELESTE
+// =====================================
 
 if (etapa == 0) {
 
@@ -23,7 +26,7 @@ if (etapa == 0) {
     if (point_in_rectangle(
         obj_jogador.x,
         obj_jogador.y,
-        365, 102,
+        370, 102,
         390, 125
     )) {
 
@@ -57,7 +60,10 @@ if (etapa == 0) {
     exit;
 }
 
-// ETAPA 1 - Celeste observa a arvore
+
+// =====================================
+// ETAPA 1 - CELESTE OBSERVA A ARVORE
+// =====================================
 
 if (etapa == 1) {
 
@@ -67,9 +73,17 @@ if (etapa == 1) {
 
     if (tempo_observacao >= 2) {
 
-        instance_create_depth(
+        // Guarda a posicao da Celeste para o retorno
+        global.arvore_retorno_x = obj_jogador.x;
+        global.arvore_retorno_y = obj_jogador.y;
+
+        // Cria a piscada
+        var _piscada = instance_create_depth(
             0, 0, -10000, obj_piscada
         );
+
+        // Define o novo cenario
+        _piscada.room_destino = rm_cena_arvore;
 
         etapa = 2;
     }
