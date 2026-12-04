@@ -111,6 +111,7 @@
     {"id":{"name":"biblioteca","path":"rooms/biblioteca/biblioteca.yy",},},
     {"id":{"name":"forabiblioteca","path":"rooms/forabiblioteca/forabiblioteca.yy",},},
     {"id":{"name":"rm_beco_interno","path":"rooms/rm_beco_interno/rm_beco_interno.yy",},},
+    {"id":{"name":"rm_cena_arvore","path":"rooms/rm_cena_arvore/rm_cena_arvore.yy",},},
     {"id":{"name":"rm_corredor","path":"rooms/rm_corredor/rm_corredor.yy",},},
     {"id":{"name":"rm_cozinha","path":"rooms/rm_cozinha/rm_cozinha.yy",},},
     {"id":{"name":"rm_menu","path":"rooms/rm_menu/rm_menu.yy",},},
@@ -184,6 +185,7 @@
     {"roomId":{"name":"rua_beco","path":"rooms/rua_beco/rua_beco.yy",},},
     {"roomId":{"name":"biblioteca","path":"rooms/biblioteca/biblioteca.yy",},},
     {"roomId":{"name":"rm_beco_interno","path":"rooms/rm_beco_interno/rm_beco_interno.yy",},},
+    {"roomId":{"name":"rm_cena_arvore","path":"rooms/rm_cena_arvore/rm_cena_arvore.yy",},},
   ],
   "templateType":null,
   "TextureGroups":[

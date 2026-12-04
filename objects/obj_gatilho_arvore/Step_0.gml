@@ -9,44 +9,70 @@ if (!variable_global_exists("cutscene_bloqueio")) {
 }
 
 if (room != rua_beco) exit;
-if (global.cutscene_arvore_feita) exit;
-if (global.cutscene_bloqueio) exit;
-if (global.caixa_aberta) exit;
-if (instance_exists(Obj_inventario)) exit;
 if (!instance_exists(obj_jogador)) exit;
 
-// Area de ativacao na calcada
-if (point_in_rectangle(
-    obj_jogador.x,
-    obj_jogador.y,
-    365, 102,
-    380, 125
-)) {
+// ETAPA 0 - Detecta a chegada da Celeste
 
-    global.cutscene_arvore_feita = true;
-    global.cutscene_bloqueio = true;
-    global.indo_para_porta = false;
-    global.porta_alvo = noone;
+if (etapa == 0) {
 
-    with (obj_jogador) {
+    if (global.cutscene_arvore_feita) exit;
+    if (global.cutscene_bloqueio) exit;
+    if (global.caixa_aberta) exit;
+    if (instance_exists(Obj_inventario)) exit;
 
-        // Cancela a caminhada
-        has_target = false;
-        target_x = x;
-        target_y = y;
+    if (point_in_rectangle(
+        obj_jogador.x,
+        obj_jogador.y,
+        365, 102,
+        390, 125
+    )) {
 
-        // Vira de costas
-        sprite_index = spr_costas;
-        image_xscale = abs(escala);
+        global.cutscene_arvore_feita = true;
+        global.cutscene_bloqueio = true;
+        global.indo_para_porta = false;
+        global.porta_alvo = noone;
 
-        // Para a animacao
-        image_speed = 0;
-        image_index = 0;
+        with (obj_jogador) {
 
-        // Para o som dos passos
-        if (passo_som_id != -1) {
-            audio_stop_sound(passo_som_id);
-            passo_som_id = -1;
+            has_target = false;
+            target_x = x;
+            target_y = y;
+
+            sprite_index = spr_costas;
+            image_xscale = abs(escala);
+
+            image_speed = 0;
+            image_index = 0;
+
+            if (passo_som_id != -1) {
+                audio_stop_sound(passo_som_id);
+                passo_som_id = -1;
+            }
         }
+
+        tempo_observacao = 0;
+        etapa = 1;
     }
+
+    exit;
+}
+
+// ETAPA 1 - Celeste observa a arvore
+
+if (etapa == 1) {
+
+    global.cutscene_bloqueio = true;
+
+    tempo_observacao += delta_time / 1000000;
+
+    if (tempo_observacao >= 2) {
+
+        instance_create_depth(
+            0, 0, -10000, obj_piscada
+        );
+
+        etapa = 2;
+    }
+
+    exit;
 }

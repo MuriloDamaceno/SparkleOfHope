@@ -89,6 +89,7 @@
     {"name":"biblioteca","order":31,"path":"rooms/biblioteca/biblioteca.yy",},
     {"name":"forabiblioteca","order":25,"path":"rooms/forabiblioteca/forabiblioteca.yy",},
     {"name":"rm_beco_interno","order":37,"path":"rooms/rm_beco_interno/rm_beco_interno.yy",},
+    {"name":"rm_cena_arvore","order":54,"path":"rooms/rm_cena_arvore/rm_cena_arvore.yy",},
     {"name":"rm_corredor","order":5,"path":"rooms/rm_corredor/rm_corredor.yy",},
     {"name":"rm_cozinha","order":8,"path":"rooms/rm_cozinha/rm_cozinha.yy",},
     {"name":"rm_menu","order":4,"path":"rooms/rm_menu/rm_menu.yy",},
