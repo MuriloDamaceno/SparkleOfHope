@@ -19,7 +19,7 @@ if (!instance_exists(obj_jogador)) exit;
 if (point_in_rectangle(
     obj_jogador.x,
     obj_jogador.y,
-    370, 102,
+    365, 102,
     380, 125
 )) {
 
