@@ -62,7 +62,7 @@ if (etapa == 0) {
 
 
 // =====================================
-// ETAPA 1 - CELESTE OBSERVA A ARVORE
+// ETAPA 1 - CELESTE ESCUTA ALGO
 // =====================================
 
 if (etapa == 1) {
@@ -73,7 +73,67 @@ if (etapa == 1) {
 
     if (tempo_observacao >= 2) {
 
-        // Guarda a posicao da Celeste para o retorno
+        etapa = 2;
+        indice_fala = 0;
+        fala_ativa = false;
+    }
+
+    exit;
+}
+
+
+// =====================================
+// ETAPA 2 - DIALOGOS
+// =====================================
+
+if (etapa == 2) {
+
+    global.cutscene_bloqueio = true;
+
+    if (!fala_ativa) {
+
+        if (!instance_exists(obj_caixa_dialogo)) {
+
+            instance_create_depth(
+                0, 0, -1000,
+                obj_caixa_dialogo
+            );
+        }
+
+        global.caixa_texto = falas[indice_fala];
+        global.caixa_aberta = true;
+
+        fala_ativa = true;
+
+    } else if (!global.caixa_aberta) {
+
+        indice_fala++;
+        fala_ativa = false;
+
+        if (indice_fala >= array_length(falas)) {
+
+            tempo_observacao = 0;
+            etapa = 3;
+        }
+    }
+
+    exit;
+}
+
+
+// =====================================
+// ETAPA 3 - PAUSA ANTES DA PISCADA
+// =====================================
+
+if (etapa == 3) {
+
+    global.cutscene_bloqueio = true;
+
+    tempo_observacao += delta_time / 1000000;
+
+    if (tempo_observacao >= 0.5) {
+
+        // Guarda a posicao para o retorno
         global.arvore_retorno_x = obj_jogador.x;
         global.arvore_retorno_y = obj_jogador.y;
 
@@ -82,10 +142,9 @@ if (etapa == 1) {
             0, 0, -10000, obj_piscada
         );
 
-        // Define o novo cenario
         _piscada.room_destino = rm_cena_arvore;
 
-        etapa = 2;
+        etapa = 4;
     }
 
     exit;
