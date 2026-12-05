@@ -51,7 +51,7 @@ else if (instance_exists(obj_escolha_aproximacao)
 else if (global.caixa_aberta) {
     with (obj_caixa_dialogo) {
         var _esc = clamp(floor(display_get_gui_height() / 200), 1, 6);
-        var _largura_extra = (room == rm_cena_arvore) ? 0.75 : 1.35;
+        var _largura_extra = 1.35;
 		var _larg = sprite_width * _esc * _largura_extra;
         var _alt = sprite_height * _esc;
         var _cx = floor((display_get_gui_width() - _larg) / 2);

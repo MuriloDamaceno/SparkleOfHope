@@ -183,7 +183,7 @@ if (
     );
 
     // Largura especifica para a cena da arvore
-    var _largura_extra = (room == rm_cena_arvore) ? 0.75 : 1.35;
+    var _largura_extra = 1.35;
 
     var _box_w = sprite_width * _escala * _largura_extra;
     var _box_h = sprite_height * _escala;

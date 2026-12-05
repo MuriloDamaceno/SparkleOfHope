@@ -6,7 +6,7 @@ if (global.caixa_aberta && global.caixa_texto != "") {
     var _escala = clamp(floor(_gui_h / 200), 1, 6);
 
     // Ajusta a largura conforme o cenario
-    var _largura_extra = (room == rm_cena_arvore) ? 0.75 : 1.35;
+    var _largura_extra = 1.35;
 
     var _box_w = sprite_width * _escala * _largura_extra;
     var _box_h = sprite_height * _escala;
