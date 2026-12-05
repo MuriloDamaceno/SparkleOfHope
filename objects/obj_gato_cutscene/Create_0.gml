@@ -3,4 +3,4 @@ image_index = 0;
 
 // Controle do tremor
 tremendo = true;
-intensidade_tremor = 0.8;
+intensidade_tremor = 0.5;
