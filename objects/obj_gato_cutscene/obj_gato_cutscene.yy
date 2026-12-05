@@ -29,7 +29,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_gato_cutscene",
+    "path":"sprites/spr_gato_cutscene/spr_gato_cutscene.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }
