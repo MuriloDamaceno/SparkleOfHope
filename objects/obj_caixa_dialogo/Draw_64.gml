@@ -1,4 +1,3 @@
-
 if (global.caixa_aberta && global.caixa_texto != "") {
 
     var _gui_w = display_get_gui_width();
@@ -6,8 +5,8 @@ if (global.caixa_aberta && global.caixa_texto != "") {
 
     var _escala = clamp(floor(_gui_h / 200), 1, 6);
 
-    // Aumenta somente a largura da caixa
-    var _largura_extra = 1.35;
+    // Ajusta a largura conforme o cenario
+    var _largura_extra = (room == rm_cena_arvore) ? 0.75 : 1.35;
 
     var _box_w = sprite_width * _escala * _largura_extra;
     var _box_h = sprite_height * _escala;
@@ -17,7 +16,7 @@ if (global.caixa_aberta && global.caixa_texto != "") {
         _gui_h - _box_h - 4 * _escala
     );
 
-    // Desenha a caixa mais larga
+    // Desenha a caixa de dialogo
     draw_sprite_ext(
         sprite_index, 0,
         _box_x, _box_y,
@@ -41,7 +40,7 @@ if (global.caixa_aberta && global.caixa_texto != "") {
     // Margens internas
     var _margem = 16;
 
-    // Texto aproveita a largura adicional
+    // Ajusta o texto a largura da caixa
     var _largura = sprite_width * _largura_extra
                    - (_margem * 2);
 

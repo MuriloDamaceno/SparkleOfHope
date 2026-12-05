@@ -29,7 +29,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_crianca",
+    "path":"sprites/spr_crianca/spr_crianca.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }
