@@ -13,9 +13,27 @@ falas_criancas = [
 falas_celeste = [
     "Celeste: Ei! O que vocês estão fazendo?!",
     "Celeste: Isso não tem graça nenhuma!",
-    "Celeste: Ele tá assustado! Soltem ele agora!"
+    "Celeste: Você aí! Larga essa pedra!",
+    "Celeste: Ele não fez nada pra vocês!"
+
 ];
+
+// Dialogos antes das criancas irem embora
+falas_saida = [
+    "Criança 2: Ué? Quem é você?",
+    "Criança 1: A gente só tava brincando!",
+    "Celeste: Brincando? Olha como ele tá tremendo!",
+    "Criança 3: Aff, que menina chata...",
+    "Criança 1: Vamos embora, gente. Perdeu a graça."
+];
+
+// Identifica quem fala em cada dialogo
+// 0 = Celeste
+// 1, 2 e 3 = Criancas
+
+autores_saida = [2, 1, 0, 3, 1];
 
 indice_fala = 0;
 fala_ativa = false;
+
 global.crianca_falando = 0;

@@ -124,6 +124,7 @@
     {"name":"spr_carrocamarelo","order":6,"path":"sprites/spr_carrocamarelo/spr_carrocamarelo.yy",},
     {"name":"spr_carroverde","order":9,"path":"sprites/spr_carroverde/spr_carroverde.yy",},
     {"name":"spr_costas","order":1,"path":"sprites/spr_costas/spr_costas.yy",},
+    {"name":"spr_crianca_pedra","order":63,"path":"sprites/spr_crianca_pedra/spr_crianca_pedra.yy",},
     {"name":"spr_crianca","order":58,"path":"sprites/spr_crianca/spr_crianca.yy",},
     {"name":"spr_cursor_mao","order":12,"path":"sprites/spr_cursor_mao/spr_cursor_mao.yy",},
     {"name":"spr_dialogo","order":11,"path":"sprites/spr_dialogo/spr_dialogo.yy",},
