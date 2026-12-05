@@ -18,3 +18,4 @@ falas_celeste = [
 
 indice_fala = 0;
 fala_ativa = false;
+global.crianca_falando = 0;
