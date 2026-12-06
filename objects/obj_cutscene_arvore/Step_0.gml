@@ -618,8 +618,16 @@ if (etapa == 21) {
         if (_gato == noone) exit;
 
         _gato.sprite_index = spr_gato_caindo;
-        _gato.image_speed = 0;
-        _gato.image_index = 0;
+		 _gato.image_speed = 0;
+        _gato.image_index = 0; 
+		
+		audio_play_sound(
+		 snd_gato_caindo,
+		 1,
+		 false,
+		 global.volume_sfx
+);
+      
 
         _gato.tremendo = false;
 
@@ -757,6 +765,8 @@ if (etapa == 25) {
         );
 
         gato_livre.sprite_index = spr_gato_andando;
+		gato_livre.image_xscale = 0.5;
+		gato_livre.image_yscale = 0.5;
         gato_livre.tremendo = false;
         gato_livre.image_speed = 0;
         gato_livre.image_index = 0;
