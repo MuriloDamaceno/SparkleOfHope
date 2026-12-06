@@ -302,3 +302,74 @@ if (etapa == 9) {
 
     exit;
 }
+
+// =====================================
+// ETAPA 10 - CELESTE VIRA DE LADO
+// =====================================
+
+if (etapa == 10) {
+
+    tempo_espera += delta_time / 1000000;
+
+    if (tempo_espera >= 0.4) {
+
+        var _celeste = instance_find(obj_celeste_cutscene, 0);
+
+        _celeste.sprite_index = spr_perfil;
+        _celeste.image_speed = 0;
+        _celeste.image_index = 0;
+
+        tempo_espera = 0;
+        etapa = 11;
+    }
+
+    exit;
+}
+
+
+// =====================================
+// ETAPA 11 - CELESTE VIRA DE FRENTE
+// =====================================
+
+if (etapa == 11) {
+
+    tempo_espera += delta_time / 1000000;
+
+    if (tempo_espera >= 0.3) {
+
+        var _celeste = instance_find(obj_celeste_cutscene, 0);
+
+        _celeste.sprite_index = spr_frente;
+        _celeste.image_speed = 0;
+        _celeste.image_index = 0;
+
+        tempo_espera = 0;
+        etapa = 12;
+    }
+
+    exit;
+}
+
+
+// =====================================
+// ETAPA 12 - CELESTE ESTENDE OS BRACOS
+// =====================================
+
+if (etapa == 12) {
+
+    tempo_espera += delta_time / 1000000;
+
+    if (tempo_espera >= 0.6) {
+
+        var _celeste = instance_find(obj_celeste_cutscene, 0);
+
+        _celeste.sprite_index = spr_celeste_bracos;
+        _celeste.image_speed = 0;
+        _celeste.image_index = 0;
+
+        tempo_espera = 0;
+        etapa = 13;
+    }
+
+    exit;
+}
