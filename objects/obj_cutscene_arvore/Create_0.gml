@@ -43,3 +43,9 @@ falas_gato = [
     "Celeste: Eu sei que você tá assustado...",
     "Celeste: Não se preocupa, eu vou tirar você daí."
 ];
+
+falas_resgate = [
+    "Celeste: Isso... Calma, pequenininho.",
+    "Celeste: Tá vendo? Eu não vou machucar você.",
+    "Celeste: Pode vir... Eu prometo que vou te segurar."
+];

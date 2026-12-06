@@ -466,3 +466,139 @@ if (etapa == 16) {
 
     exit;
 }
+
+// =====================================
+// ETAPA 17 - REACAO A ESCOLHA
+// =====================================
+
+if (etapa == 17) {
+
+    var _gato = instance_find(obj_gato_cutscene, 0);
+
+    if (_gato == noone) exit;
+
+    if (global.escolha_arvore == 1) {
+
+        global.caixa_texto =
+            "Celeste: Tudo bem... Não precisa ter medo. Eu vou esperar.";
+
+    } else {
+
+        // O gato fica mais assustado
+        _gato.intensidade_tremor = 0.9;
+
+        global.caixa_texto =
+            "Celeste: Opa! Desculpa, pequenininho... Não queria te assustar.";
+    }
+
+    if (!instance_exists(obj_caixa_dialogo)) {
+
+        instance_create_depth(
+            0, 0, -1000,
+            obj_caixa_dialogo
+        );
+    }
+
+    global.caixa_aberta = true;
+
+    tempo_espera = 0;
+    etapa = 18;
+
+    exit;
+}
+
+
+// =====================================
+// ETAPA 18 - GATINHO VAI SE ACALMANDO
+// =====================================
+
+if (etapa == 18) {
+
+    var _gato = instance_find(obj_gato_cutscene, 0);
+
+    if (_gato == noone) exit;
+
+    if (global.escolha_arvore == 1) {
+
+        // Diminui o tremor suavemente
+        _gato.intensidade_tremor = max(
+            0,
+            _gato.intensidade_tremor - 0.003
+        );
+    }
+
+    // Espera o dialogo terminar
+    if (global.caixa_aberta) exit;
+
+    // Acalma o gato gradualmente
+    _gato.intensidade_tremor = max(
+        0,
+        _gato.intensidade_tremor - 0.006
+    );
+
+    if (_gato.intensidade_tremor <= 0) {
+
+        _gato.tremendo = false;
+
+        tempo_espera = 0;
+        etapa = 19;
+    }
+
+    exit;
+}
+
+// =====================================
+// ETAPA 19 - PAUSA ANTES DO RESGATE
+// =====================================
+
+if (etapa == 19) {
+
+    tempo_espera += delta_time / 1000000;
+
+    if (tempo_espera >= 0.6) {
+
+        indice_fala = 0;
+        fala_ativa = false;
+
+        etapa = 20;
+    }
+
+    exit;
+}
+
+
+// =====================================
+// ETAPA 20 - DIALOGOS DO RESGATE
+// =====================================
+
+if (etapa == 20) {
+
+    if (!fala_ativa) {
+
+        if (!instance_exists(obj_caixa_dialogo)) {
+
+            instance_create_depth(
+                0, 0, -1000,
+                obj_caixa_dialogo
+            );
+        }
+
+        global.caixa_texto = falas_resgate[indice_fala];
+        global.caixa_aberta = true;
+
+        fala_ativa = true;
+
+    } else if (!global.caixa_aberta) {
+
+        indice_fala++;
+        fala_ativa = false;
+
+        if (indice_fala >= array_length(falas_resgate)) {
+
+            tempo_espera = 0;
+            etapa = 21;
+        }
+    }
+
+    exit;
+}
