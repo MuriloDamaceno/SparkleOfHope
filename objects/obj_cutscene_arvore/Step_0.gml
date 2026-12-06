@@ -246,3 +246,59 @@ if (etapa == 8) {
 
     exit;
 }
+
+// =====================================
+// ETAPA 9 - CELESTE CAMINHA ATE O GATO
+// =====================================
+
+if (etapa == 9) {
+
+    var _celeste = instance_find(obj_celeste_cutscene, 0);
+    var _gato = instance_find(obj_gato_cutscene, 0);
+
+    if (_celeste == noone || _gato == noone) exit;
+
+    // Posicao onde Celeste deve parar
+    var _destino_x = _gato.x + 5;
+    var _destino_y = _gato.y + 100;
+
+    // Velocidade da caminhada
+    var _velocidade = 0.6;
+
+    var _distancia = point_distance(
+        _celeste.x,
+        _celeste.y,
+        _destino_x,
+        _destino_y
+    );
+
+    if (_distancia > _velocidade) {
+
+        var _direcao = point_direction(
+            _celeste.x,
+            _celeste.y,
+            _destino_x,
+            _destino_y
+        );
+
+        _celeste.x += lengthdir_x(_velocidade, _direcao);
+        _celeste.y += lengthdir_y(_velocidade, _direcao);
+
+        _celeste.sprite_index = spr_costas;
+        _celeste.image_speed = 0.12;
+
+    } else {
+
+        // Celeste chegou ao destino
+        _celeste.x = _destino_x;
+        _celeste.y = _destino_y;
+
+        _celeste.image_speed = 0;
+        _celeste.image_index = 0;
+
+        tempo_espera = 0;
+        etapa = 10;
+    }
+
+    exit;
+}
