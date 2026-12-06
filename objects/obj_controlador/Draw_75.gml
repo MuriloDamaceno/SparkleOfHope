@@ -56,7 +56,8 @@ else if (global.caixa_aberta) {
 	    global.lia_ativa
         ) ? 1.80 : 1.35;
 		var _larg = sprite_width * _esc * _largura_extra;
-        var _altura_extra = global.lia_ativa ? 1.4 : 1.0;
+        var _altura_extra = global.lia_ativa ? 1.4 :
+                   global.hope_conversa_ativa ? 1.3 : 1.0;
 
 var _alt = sprite_height * _esc * _altura_extra;
         var _cx = floor((display_get_gui_width() - _larg) / 2);

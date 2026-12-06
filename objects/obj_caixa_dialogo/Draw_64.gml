@@ -12,7 +12,8 @@ if (global.caixa_aberta && global.caixa_texto != "") {
 ) ? 1.80 : 1.35;
 
     var _box_w = sprite_width * _escala * _largura_extra;
-   var _altura_extra = global.lia_ativa ? 1.4 : 1.0;
+    var _altura_extra = global.lia_ativa ? 1.4 :
+                   global.hope_conversa_ativa ? 1.3 : 1.0;
 
 var _box_h = sprite_height * _escala * _altura_extra;
 

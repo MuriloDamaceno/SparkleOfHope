@@ -10,21 +10,21 @@ draw_set_alpha(1);
 
 // Caixa principal
 draw_sprite_stretched(
-    spr_dialogo, 0,
+    spr_caixa_dialogo, 0,
     principal_x, principal_y,
     principal_w, principal_h
 );
 
 // Caixa esquerda
 draw_sprite_stretched(
-    spr_dialogo, 0,
+    spr_caixa_dialogo, 0,
     esquerda_x, opcoes_y,
     opcao_w, opcao_h
 );
 
 // Caixa direita
 draw_sprite_stretched(
-    spr_dialogo, 0,
+    spr_caixa_dialogo, 0,
     direita_x, opcoes_y,
     opcao_w, opcao_h
 );
