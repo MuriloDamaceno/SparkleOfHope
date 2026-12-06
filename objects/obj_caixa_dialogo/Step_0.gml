@@ -84,7 +84,6 @@ if (
             } else {
 
                 room_goto(rm_patio);
-
             }
 
             exit;
@@ -119,6 +118,7 @@ if (global.caixa_aberta && global.caixa_texto != "") {
 
     // Espaco completa a fala atual
     if (keyboard_check_pressed(vk_space)) {
+
         letras_visiveis =
             string_length(global.caixa_texto);
     }
@@ -146,6 +146,7 @@ if (global.caixa_aberta && global.caixa_texto != "") {
 
         // Para o som ao terminar a fala
         if (som_dialogo_id != -1) {
+
             audio_stop_sound(som_dialogo_id);
             som_dialogo_id = -1;
         }
@@ -158,6 +159,7 @@ if (global.caixa_aberta && global.caixa_texto != "") {
     ultimo_texto = "";
 
     if (som_dialogo_id != -1) {
+
         audio_stop_sound(som_dialogo_id);
         som_dialogo_id = -1;
     }
@@ -182,17 +184,35 @@ if (
         floor(_gui_h / 200), 1, 6
     );
 
-    // Largura especifica para a cena da arvore
-    var _largura_extra = (
-    global.hope_conversa_ativa ||
-    global.lia_ativa
-) ? 1.80 : 1.35;
+    // Largura da caixa
+    var _largura_extra = 1.35;
 
-    var _box_w = sprite_width * _escala * _largura_extra;
-    var _altura_extra = global.lia_ativa ? 1.4 :
-                   global.hope_conversa_ativa ? 1.3 : 1.0;
+    if (
+        global.hope_conversa_ativa ||
+        global.lia_ativa
+    ) {
 
-var _box_h = sprite_height * _escala * _altura_extra;
+        _largura_extra = 1.80;
+    }
+
+    // Altura da caixa
+    var _altura_extra = 1.0;
+
+    if (global.lia_ativa) {
+
+        _altura_extra = 1.4;
+
+    }
+    else if (global.hope_conversa_ativa) {
+
+        _altura_extra = 1.3;
+    }
+
+    var _box_w =
+        sprite_width * _escala * _largura_extra;
+
+    var _box_h =
+        sprite_height * _escala * _altura_extra;
 
     var _box_x = floor(
         (_gui_w - _box_w) / 2
@@ -303,6 +323,7 @@ var _box_h = sprite_height * _escala * _altura_extra;
 
             // Celeste entrega o livro
             if (global.hope_etapa == 3) {
+
                 global.tem_livro = false;
             }
 
@@ -360,7 +381,9 @@ var _box_h = sprite_height * _escala * _altura_extra;
             ) {
 
                 global.caixa_texto =
-                    global.npc_beco_falas[global.npc_beco_etapa];
+                    global.npc_beco_falas[
+                        global.npc_beco_etapa
+                    ];
 
                 letras_visiveis = 0;
                 ultimo_texto = "";
@@ -398,7 +421,6 @@ var _box_h = sprite_height * _escala * _altura_extra;
             global.lia_ativa
         ) {
 
-            // Avanca a conversa
             global.lia_etapa++;
 
             // Proxima fala
