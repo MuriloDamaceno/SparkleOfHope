@@ -602,3 +602,72 @@ if (etapa == 20) {
 
     exit;
 }
+
+// =====================================
+// ETAPA 21 - PREPARA A QUEDA DO GATO
+// =====================================
+
+if (etapa == 21) {
+
+    tempo_espera += delta_time / 1000000;
+
+    if (tempo_espera >= 0.5) {
+
+        var _gato = instance_find(obj_gato_cutscene, 0);
+
+        if (_gato == noone) exit;
+
+        _gato.sprite_index = spr_gato_caindo;
+        _gato.image_speed = 0;
+        _gato.image_index = 0;
+
+        _gato.tremendo = false;
+
+        velocidade_queda = 0.2;
+
+        etapa = 22;
+    }
+
+    exit;
+}
+
+
+// =====================================
+// ETAPA 22 - GATO CAI NOS BRACOS
+// =====================================
+
+if (etapa == 22) {
+
+    var _gato = instance_find(obj_gato_cutscene, 0);
+    var _celeste = instance_find(obj_celeste_cutscene, 0);
+
+    if (_gato == noone || _celeste == noone) exit;
+
+    // Altura dos bracos da Celeste
+    var _destino_y = _celeste.y - 35;
+
+    // Aceleracao da queda
+    velocidade_queda += 0.08;
+
+    velocidade_queda = min(velocidade_queda, 2.5);
+
+    // Movimento do gatinho
+    _gato.y += velocidade_queda;
+
+    // Gatinho chegou aos bracos
+    if (_gato.y >= _destino_y) {
+
+        with (_gato) {
+            instance_destroy();
+        }
+
+        _celeste.sprite_index = spr_celeste_gato_colo;
+        _celeste.image_speed = 0;
+        _celeste.image_index = 0;
+
+        tempo_espera = 0;
+        etapa = 23;
+    }
+
+    exit;
+}
