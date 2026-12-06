@@ -37,3 +37,9 @@ indice_fala = 0;
 fala_ativa = false;
 
 global.crianca_falando = 0;
+
+falas_gato = [
+    "Celeste: Ei, pequenininho... Eles já foram embora.",
+    "Celeste: Eu sei que você tá assustado...",
+    "Celeste: Não se preocupa, eu vou tirar você daí."
+];

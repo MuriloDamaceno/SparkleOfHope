@@ -373,3 +373,60 @@ if (etapa == 12) {
 
     exit;
 }
+
+// =====================================
+// ETAPA 13 - CELESTE CONVERSA COM O GATO
+// =====================================
+
+if (etapa == 13) {
+
+    tempo_espera += delta_time / 1000000;
+
+    if (tempo_espera >= 0.8) {
+
+        indice_fala = 0;
+        fala_ativa = false;
+
+        etapa = 14;
+    }
+
+    exit;
+}
+
+
+// =====================================
+// ETAPA 14 - DIALOGOS DE APROXIMACAO
+// =====================================
+
+if (etapa == 14) {
+
+    if (!fala_ativa) {
+
+        if (!instance_exists(obj_caixa_dialogo)) {
+
+            instance_create_depth(
+                0, 0, -1000,
+                obj_caixa_dialogo
+            );
+        }
+
+        global.caixa_texto = falas_gato[indice_fala];
+        global.caixa_aberta = true;
+
+        fala_ativa = true;
+
+    } else if (!global.caixa_aberta) {
+
+        indice_fala++;
+        fala_ativa = false;
+
+        if (indice_fala >= array_length(falas_gato)) {
+
+            indice_fala = 0;
+            tempo_espera = 0;
+            etapa = 15;
+        }
+    }
+
+    exit;
+}
