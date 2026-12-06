@@ -10,8 +10,8 @@
   "name":"obj_escolha_confianca",
   "overriddenProperties":[],
   "parent":{
-    "name":"Menu",
-    "path":"folders/Menu.yy",
+    "name":"beco",
+    "path":"folders/beco.yy",
   },
   "parentObjectId":null,
   "persistent":false,

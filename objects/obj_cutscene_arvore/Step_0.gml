@@ -430,3 +430,39 @@ if (etapa == 14) {
 
     exit;
 }
+
+// =====================================
+// ETAPA 15 - ABRE AS ESCOLHAS
+// =====================================
+
+if (etapa == 15) {
+
+    if (mouse_check_button(mb_left)) exit;
+
+    if (!instance_exists(obj_escolha_arvore)) {
+
+        instance_create_depth(
+            0, 0, -2000,
+            obj_escolha_arvore
+        );
+    }
+
+    etapa = 16;
+    exit;
+}
+
+
+// =====================================
+// ETAPA 16 - AGUARDA A ESCOLHA
+// =====================================
+
+if (etapa == 16) {
+
+    if (global.escolha_arvore != 0) {
+
+        tempo_espera = 0;
+        etapa = 17;
+    }
+
+    exit;
+}
