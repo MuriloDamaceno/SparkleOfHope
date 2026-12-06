@@ -161,6 +161,7 @@
     {"id":{"name":"spr_cursor_mao","path":"sprites/spr_cursor_mao/spr_cursor_mao.yy",},},
     {"id":{"name":"spr_dialogo","path":"sprites/spr_dialogo/spr_dialogo.yy",},},
     {"id":{"name":"spr_frente","path":"sprites/spr_frente/spr_frente.yy",},},
+    {"id":{"name":"spr_gato_andando","path":"sprites/spr_gato_andando/spr_gato_andando.yy",},},
     {"id":{"name":"spr_gato_caindo","path":"sprites/spr_gato_caindo/spr_gato_caindo.yy",},},
     {"id":{"name":"spr_gato_cutscene","path":"sprites/spr_gato_cutscene/spr_gato_cutscene.yy",},},
     {"id":{"name":"spr_gato","path":"sprites/spr_gato/spr_gato.yy",},},

@@ -131,6 +131,7 @@
     {"name":"spr_crianca","order":30,"path":"sprites/spr_crianca/spr_crianca.yy",},
     {"name":"spr_cursor_mao","order":12,"path":"sprites/spr_cursor_mao/spr_cursor_mao.yy",},
     {"name":"spr_dialogo","order":11,"path":"sprites/spr_dialogo/spr_dialogo.yy",},
+    {"name":"spr_gato_andando","order":38,"path":"sprites/spr_gato_andando/spr_gato_andando.yy",},
     {"name":"spr_gato_caindo","order":37,"path":"sprites/spr_gato_caindo/spr_gato_caindo.yy",},
     {"name":"spr_gato_cutscene","order":32,"path":"sprites/spr_gato_cutscene/spr_gato_cutscene.yy",},
     {"name":"spr_gato","order":29,"path":"sprites/spr_gato/spr_gato.yy",},
