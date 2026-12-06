@@ -123,6 +123,7 @@
     {"name":"spr_carro","order":8,"path":"sprites/spr_carro/spr_carro.yy",},
     {"name":"spr_carrocamarelo","order":6,"path":"sprites/spr_carrocamarelo/spr_carrocamarelo.yy",},
     {"name":"spr_carroverde","order":9,"path":"sprites/spr_carroverde/spr_carroverde.yy",},
+    {"name":"spr_celeste_bracos","order":3,"path":"sprites/spr_celeste_bracos/spr_celeste_bracos.yy",},
     {"name":"spr_costas","order":1,"path":"sprites/spr_costas/spr_costas.yy",},
     {"name":"spr_crianca_pedra","order":63,"path":"sprites/spr_crianca_pedra/spr_crianca_pedra.yy",},
     {"name":"spr_crianca","order":58,"path":"sprites/spr_crianca/spr_crianca.yy",},
@@ -143,6 +144,5 @@
     {"name":"Sprite17","order":6,"path":"sprites/Sprite17/Sprite17.yy",},
     {"name":"Sprite21","order":10,"path":"sprites/Sprite21/Sprite21.yy",},
     {"name":"Sprite27","order":10,"path":"sprites/Sprite27/Sprite27.yy",},
-    {"name":"Sprite49","order":3,"path":"sprites/Sprite49/Sprite49.yy",},
   ],
 }
