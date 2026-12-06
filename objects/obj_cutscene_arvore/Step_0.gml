@@ -728,3 +728,96 @@ if (etapa == 24) {
 
     exit;
 }
+
+// =====================================
+// ETAPA 25 - CELESTE SOLTA O GATINHO
+// =====================================
+
+if (etapa == 25) {
+
+    tempo_espera += delta_time / 1000000;
+
+    if (tempo_espera >= 0.6) {
+
+        var _celeste = instance_find(obj_celeste_cutscene, 0);
+
+        if (_celeste == noone) exit;
+
+        // Celeste volta a pose normal
+        _celeste.sprite_index = spr_frente;
+        _celeste.image_speed = 0;
+        _celeste.image_index = 0;
+
+        // Cria o gatinho perto dela
+        gato_livre = instance_create_depth(
+            _celeste.x + 15,
+            _celeste.y + 3,
+            _celeste.depth - 1,
+            obj_gato_cutscene
+        );
+
+        gato_livre.sprite_index = spr_gato_andando;
+        gato_livre.tremendo = false;
+        gato_livre.image_speed = 0;
+        gato_livre.image_index = 0;
+
+        tempo_espera = 0;
+        etapa = 26;
+    }
+
+    exit;
+}
+
+
+// =====================================
+// ETAPA 26 - GATO SE PREPARA PARA SAIR
+// =====================================
+
+if (etapa == 26) {
+
+    tempo_espera += delta_time / 1000000;
+
+    if (tempo_espera >= 0.7) {
+
+        var _celeste = instance_find(obj_celeste_cutscene, 0);
+
+        if (_celeste == noone) exit;
+
+        // Celeste olha para a direita
+        _celeste.sprite_index = spr_perfil;
+        _celeste.image_xscale = 1;
+        _celeste.image_speed = 0;
+        _celeste.image_index = 0;
+
+        etapa = 27;
+    }
+
+    exit;
+}
+
+
+// =====================================
+// ETAPA 27 - GATINHO VAI EMBORA
+// =====================================
+
+if (etapa == 27) {
+
+    if (!instance_exists(gato_livre)) exit;
+
+    // Caminhada do gato
+    gato_livre.x += 0.8;
+    gato_livre.image_speed = 0.15;
+
+    // Espera sair completamente da tela
+    if (gato_livre.bbox_left > room_width) {
+
+        with (gato_livre) {
+            instance_destroy();
+        }
+
+        tempo_espera = 0;
+        etapa = 28;
+    }
+
+    exit;
+}
