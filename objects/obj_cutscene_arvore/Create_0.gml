@@ -55,3 +55,9 @@ falas_despedida_gato = [
     "Celeste: Hm? Tá se mexendo tanto... Quer descer?",
     "Celeste: Tudo bem, pequenininho... Pode ir."
 ];
+
+falas_final_arvore = [
+    "Celeste: Se cuida, pequenininho... Espero que ninguém mais te machuque.",
+    "Celeste: Ah! Quase esqueci dos livros da Hope!",
+    "Celeste: Preciso voltar para a biblioteca."
+];

@@ -107,7 +107,7 @@
     {"name":"snd_briga","order":4,"path":"sounds/snd_briga/snd_briga.yy",},
     {"name":"snd_cachorrobravo","order":7,"path":"sounds/snd_cachorrobravo/snd_cachorrobravo.yy",},
     {"name":"snd_fightcloud","order":5,"path":"sounds/snd_fightcloud/snd_fightcloud.yy",},
-    {"name":"snd_gato_caindo","order":40,"path":"sounds/snd_gato_caindo/snd_gato_caindo.yy",},
+    {"name":"snd_gato_caindo","order":8,"path":"sounds/snd_gato_caindo/snd_gato_caindo.yy",},
     {"name":"snd_gatobravo","order":6,"path":"sounds/snd_gatobravo/snd_gatobravo.yy",},
     {"name":"Sound4","order":3,"path":"sounds/Sound4/Sound4.yy",},
     {"name":"cachorrobravo","order":4,"path":"sprites/cachorrobravo/cachorrobravo.yy",},

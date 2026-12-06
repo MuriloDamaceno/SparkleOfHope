@@ -831,3 +831,108 @@ if (etapa == 27) {
 
     exit;
 }
+
+// =====================================
+// ETAPA 28 - CELESTE OBSERVA O GATO SAIR
+// =====================================
+
+if (etapa == 28) {
+
+    tempo_espera += delta_time / 1000000;
+
+    if (tempo_espera >= 1) {
+
+        var _celeste = instance_find(obj_celeste_cutscene, 0);
+
+        if (_celeste == noone) exit;
+
+        // Celeste vira de frente
+        _celeste.sprite_index = spr_frente;
+        _celeste.image_speed = 0;
+        _celeste.image_index = 0;
+
+        indice_fala = 0;
+        fala_ativa = false;
+
+        etapa = 29;
+    }
+
+    exit;
+}
+
+
+// =====================================
+// ETAPA 29 - DIALOGOS FINAIS
+// =====================================
+
+if (etapa == 29) {
+
+    if (!fala_ativa) {
+
+        if (!instance_exists(obj_caixa_dialogo)) {
+
+            instance_create_depth(
+                0, 0, -1000,
+                obj_caixa_dialogo
+            );
+        }
+
+        global.caixa_texto =
+            falas_final_arvore[indice_fala];
+
+        global.caixa_aberta = true;
+        fala_ativa = true;
+
+    } else if (!global.caixa_aberta) {
+
+        indice_fala++;
+        fala_ativa = false;
+
+        if (indice_fala >= array_length(falas_final_arvore)) {
+
+            tempo_espera = 0;
+            etapa = 30;
+        }
+    }
+
+    exit;
+}
+
+
+// =====================================
+// ETAPA 30 - RETORNO PARA A RUA
+// =====================================
+
+if (etapa == 30) {
+
+    tempo_espera += delta_time / 1000000;
+
+    if (tempo_espera >= 0.5) {
+
+        // Impede que a cutscene aconteca novamente
+        global.cutscene_arvore_feita = true;
+
+        // Retorna ao local onde Celeste estava
+        global.spawn_room = rua_beco;
+        global.spawn_x = global.arvore_retorno_x;
+        global.spawn_y = global.arvore_retorno_y;
+
+        global.caixa_aberta = false;
+        global.caixa_texto = "";
+
+        global.indo_para_porta = false;
+        global.porta_alvo = noone;
+
+        // Cria a piscada
+        var _piscada = instance_create_depth(
+            0, 0, -10000,
+            obj_piscada
+        );
+
+        _piscada.room_destino = rua_beco;
+
+        etapa = 31;
+    }
+
+    exit;
+}

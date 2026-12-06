@@ -14,13 +14,13 @@
   "exportDir":"",
   "name":"snd_gato_caindo",
   "parent":{
-    "name":"Sparkle Of Hope",
-    "path":"Sparkle Of Hope.yyp",
+    "name":"sons",
+    "path":"folders/sons.yy",
   },
   "preload":false,
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
   "soundFile":"snd_gato_caindo.mp3",
-  "volume":1.0,
+  "volume":0.43,
 }

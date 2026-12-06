@@ -6,10 +6,15 @@ if (global.caixa_aberta && global.caixa_texto != "") {
     var _escala = clamp(floor(_gui_h / 200), 1, 6);
 
     // Ajusta a largura conforme o cenario
-    var _largura_extra = 1.35;
+    var _largura_extra = (
+    global.hope_conversa_ativa ||
+    global.lia_ativa
+) ? 1.80 : 1.35;
 
     var _box_w = sprite_width * _escala * _largura_extra;
-    var _box_h = sprite_height * _escala;
+   var _altura_extra = global.lia_ativa ? 1.4 : 1.0;
+
+var _box_h = sprite_height * _escala * _altura_extra;
 
     var _box_x = floor((_gui_w - _box_w) / 2);
     var _box_y = floor(
@@ -17,13 +22,13 @@ if (global.caixa_aberta && global.caixa_texto != "") {
     );
 
     // Desenha a caixa de dialogo
-    draw_sprite_ext(
-        sprite_index, 0,
-        _box_x, _box_y,
-        _escala * _largura_extra,
-        _escala,
-        0, c_white, 1
-    );
+   draw_sprite_ext(
+    sprite_index, 0,
+    _box_x, _box_y,
+    _escala * _largura_extra,
+    _escala * _altura_extra,
+    0, c_white, 1
+);
 
     draw_set_font(fnt_dialogo);
     draw_set_halign(fa_left);
@@ -45,7 +50,7 @@ if (global.caixa_aberta && global.caixa_texto != "") {
                    - (_margem * 2);
 
     var _texto_x = _box_x + _margem * _escala;
-    var _texto_y = _box_y + 16 * _escala;
+    var _texto_y = _box_y + 16 * _escala * _altura_extra;
 
     draw_text_ext_transformed(
         _texto_x,

@@ -51,9 +51,14 @@ else if (instance_exists(obj_escolha_aproximacao)
 else if (global.caixa_aberta) {
     with (obj_caixa_dialogo) {
         var _esc = clamp(floor(display_get_gui_height() / 200), 1, 6);
-        var _largura_extra = 1.35;
+        var _largura_extra = (
+		global.hope_conversa_ativa ||
+	    global.lia_ativa
+        ) ? 1.80 : 1.35;
 		var _larg = sprite_width * _esc * _largura_extra;
-        var _alt = sprite_height * _esc;
+        var _altura_extra = global.lia_ativa ? 1.4 : 1.0;
+
+var _alt = sprite_height * _esc * _altura_extra;
         var _cx = floor((display_get_gui_width() - _larg) / 2);
         var _cy = floor(display_get_gui_height() - _alt - 4 * _esc);
 

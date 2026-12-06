@@ -9,7 +9,7 @@ draw_set_alpha(1);
 // =====================================
 
 draw_sprite_stretched(
-    spr_dialogo,
+    spr_caixa_dialogo,
     0,
     principal_x,
     principal_y,
@@ -22,7 +22,7 @@ draw_sprite_stretched(
 // =====================================
 
 draw_sprite_stretched(
-    spr_dialogo,
+    spr_caixa_dialogo,
     0,
     gato_x,
     opcoes_y,
@@ -35,7 +35,7 @@ draw_sprite_stretched(
 // =====================================
 
 draw_sprite_stretched(
-    spr_dialogo,
+    spr_caixa_dialogo,
     0,
     cachorro_x,
     opcoes_y,
