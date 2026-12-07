@@ -6,9 +6,8 @@ var _mx = device_mouse_x_to_gui(0);
 var _my = device_mouse_y_to_gui(0);
 var _sobre = false;
 
-
 // =====================================
-// 1. MENU
+// 1. MENU PRINCIPAL
 // =====================================
 
 if (room == rm_menu) {
@@ -28,7 +27,6 @@ if (room == rm_menu) {
                 barra_x0 + comprimento,
                 barra_y0 + altura_barra
             )) {
-
                 _sobre = true;
             }
         }
@@ -47,9 +45,8 @@ if (room == rm_menu) {
     }
 }
 
-
 // =====================================
-// 2. ESCOLHAS DO BECO
+// 2. ESCOLHAS DOS ANIMAIS
 // =====================================
 
 else if (instance_exists(obj_escolha_animal)) {
@@ -73,16 +70,21 @@ else if (instance_exists(obj_escolha_animal)) {
 
 else if (
     instance_exists(obj_escolha_aproximacao) ||
-    instance_exists(obj_escolha_confianca)
+    instance_exists(obj_escolha_confianca) ||
+    instance_exists(obj_escolha_arvore)
 ) {
 
     var _escolha =
         instance_find(obj_escolha_aproximacao, 0);
 
     if (_escolha == noone) {
-
         _escolha =
             instance_find(obj_escolha_confianca, 0);
+    }
+
+    if (_escolha == noone) {
+        _escolha =
+            instance_find(obj_escolha_arvore, 0);
     }
 
     with (_escolha) {
@@ -102,7 +104,6 @@ else if (
     }
 }
 
-
 // =====================================
 // 3. CAIXA DE DIALOGO
 // =====================================
@@ -120,33 +121,25 @@ else if (global.caixa_aberta) {
         var _lia = false;
 
         if (variable_global_exists("hope_conversa_ativa")) {
-
             _hope = global.hope_conversa_ativa;
         }
 
         if (variable_global_exists("lia_ativa")) {
-
             _lia = global.lia_ativa;
         }
 
-        // Largura da caixa
         var _largura_extra = 1.35;
 
         if (_hope || _lia) {
-
             _largura_extra = 1.80;
         }
 
-        // Altura da caixa
         var _altura_extra = 1.0;
 
         if (_lia) {
-
             _altura_extra = 1.4;
-
         }
         else if (_hope) {
-
             _altura_extra = 1.3;
         }
 
@@ -176,9 +169,8 @@ else if (global.caixa_aberta) {
     }
 }
 
-
 // =====================================
-// 4. CENARIO
+// 4. OBJETOS DO CENARIO
 // =====================================
 
 else if (
@@ -221,7 +213,6 @@ else if (
                 id, true, false
             ) != noone
         ) {
-
             _sobre = true;
         }
     }
@@ -242,7 +233,6 @@ else if (
                     id, true, false
                 ) != noone
             ) {
-
                 _sobre = true;
             }
         }
@@ -261,21 +251,26 @@ else if (
                     id, true, false
                 ) != noone
             ) {
-
                 _sobre = true;
             }
         }
     }
 }
 
+// =====================================
+// 5. MOCHILA
+// =====================================
 
-if (instance_exists(obj_mochila) &&
-    global.despedida_etapa == 0) {
+if (
+    instance_exists(obj_mochila) &&
+    global.despedida_etapa == 0
+) {
 
     with (obj_mochila) {
 
-        var _s = display_get_gui_height() * 0.184
-                 / sprite_get_height(spr);
+        var _s =
+            display_get_gui_height() * 0.184 /
+            sprite_get_height(spr);
 
         var _x = display_get_gui_height() * 0.20;
 
@@ -286,78 +281,93 @@ if (instance_exists(obj_mochila) &&
             _x + (sprite_get_bbox_right(spr) + 1) * _s,
             (sprite_get_bbox_bottom(spr) + 1) * _s
         )) {
-
             _sobre = true;
         }
     }
 }
 
+// =====================================
+// 6. ENGRENAGEM E MENU DE PAUSA
+// =====================================
+
+var _eng = instance_find(obj_engrenagem, 0);
+
+if (_eng != noone) {
+
+    _eng.atualizar_menu();
+
+    if (_eng.menu_aberto) {
+        _sobre = false;
+    }
+
+    // Cursor sobre a engrenagem
+    if (point_in_rectangle(
+        _mx, _my,
+        _eng.engrenagem_x,
+        _eng.engrenagem_y,
+        _eng.engrenagem_x +
+            sprite_get_width(_eng.spr) *
+            _eng.engrenagem_s,
+        _eng.engrenagem_y +
+            sprite_get_height(_eng.spr) *
+            _eng.engrenagem_s
+    )) {
+        _sobre = true;
+    }
+
+    // Cursor sobre os botoes
+    if (_eng.menu_aberto) {
+
+        // Opcoes
+        if (point_in_rectangle(
+            _mx, _my,
+            _eng.botao_x,
+            _eng.opcoes_y,
+            _eng.botao_x + _eng.botao_w,
+            _eng.opcoes_y + _eng.botao_h
+        )) {
+            _sobre = true;
+        }
+
+        // Voltar ao menu
+        if (point_in_rectangle(
+            _mx, _my,
+            _eng.botao_x,
+            _eng.voltar_y,
+            _eng.botao_x + _eng.botao_w,
+            _eng.voltar_y + _eng.botao_h
+        )) {
+            _sobre = true;
+        }
+    }
+}
 
 // =====================================
-// ANIMACAO DO CURSOR
+// 7. ANIMACAO DO CURSOR
 // =====================================
-
-// 0 = apontando
-// 1 = mao aberta
-// 2 = pressionada
 
 var _quadro = 0;
 
-// =====================================
-// CURSOR SOBRE A ENGRENAGEM
-// =====================================
-
-if (instance_exists(obj_engrenagem)) {
-
-    with (obj_engrenagem) {
-
-        var _s = (display_get_gui_height() * 0.18)
-                 / sprite_get_height(spr);
-
-        var _x = display_get_gui_height() * 0.20;
-        var _y = display_get_gui_height() * 0.01;
-
-        var _w = sprite_get_width(spr) * _s;
-        var _h = sprite_get_height(spr) * _s;
-
-        if (point_in_rectangle(
-            _mx, _my,
-            _x, _y,
-            _x + _w,
-            _y + _h
-        )) {
-
-            _sobre = true;
-        }
-    }
-}
-
 if (mouse_check_button(mb_left)) {
-
     _quadro = 2;
-
 }
 else if (_sobre) {
-
     _quadro = 1;
 }
 
+// =====================================
+// 8. ESCALA DO CURSOR
+// =====================================
+
 var _altura_gui = display_get_gui_height();
 
-
-// =====================================
-// ESCALA DO CURSOR
-// =====================================
-
 if (room == rm_menu || room == Room1) {
-
     cursor_altura_referencia = _altura_gui;
 }
 
 if (!variable_instance_exists(
     id, "cursor_altura_referencia"
 )) {
-
     cursor_altura_referencia = 201;
 }
 
@@ -365,9 +375,8 @@ var _escala_cursor =
     _altura_gui /
     max(1, cursor_altura_referencia);
 
-
 // =====================================
-// DESENHA O CURSOR
+// 9. DESENHA O CURSOR
 // =====================================
 
 draw_sprite_ext(
