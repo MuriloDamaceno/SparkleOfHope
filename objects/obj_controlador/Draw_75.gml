@@ -345,6 +345,50 @@ if (_eng != noone) {
 // =====================================
 // 7. ANIMACAO DO CURSOR
 // =====================================
+// CURSOR SOBRE O PAINEL DE OPCOES
+
+var _painel_eng = instance_find(obj_engrenagem, 0);
+
+if (_painel_eng != noone) {
+
+    if (_painel_eng.painel_aberto) {
+
+        _sobre = false;
+
+        // Botao de fechar
+        if (point_in_rectangle(
+            _mx, _my,
+            _painel_eng.fechar_x1,
+            _painel_eng.fechar_y1,
+            _painel_eng.fechar_x2,
+            _painel_eng.fechar_y2
+        )) {
+            _sobre = true;
+        }
+
+        // Barra de musica
+        if (point_in_rectangle(
+            _mx, _my,
+            _painel_eng.musica_x,
+            _painel_eng.musica_y,
+            _painel_eng.musica_x + _painel_eng.barra_w,
+            _painel_eng.musica_y + _painel_eng.barra_h
+        )) {
+            _sobre = true;
+        }
+
+        // Barra de som
+        if (point_in_rectangle(
+            _mx, _my,
+            _painel_eng.som_x,
+            _painel_eng.som_y,
+            _painel_eng.som_x + _painel_eng.barra_w,
+            _painel_eng.som_y + _painel_eng.barra_h
+        )) {
+            _sobre = true;
+        }
+    }
+}
 
 var _quadro = 0;
 
