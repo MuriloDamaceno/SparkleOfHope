@@ -2,7 +2,7 @@
   "$GMSprite":"v2",
   "%Name":"QuartoCeleste",
   "bboxMode":0,
-  "bbox_bottom":199,
+  "bbox_bottom":179,
   "bbox_left":0,
   "bbox_right":299,
   "bbox_top":0,
@@ -12,14 +12,14 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"f26382b3-6c2f-47bc-8ca2-c682acc23ddd","name":"f26382b3-6c2f-47bc-8ca2-c682acc23ddd","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"b74df850-32c4-4724-8680-ccb26581a7a6","name":"b74df850-32c4-4724-8680-ccb26581a7a6","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
-  "height":200,
+  "height":180,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"0f445efc-fc50-40d9-8cc5-7cf77ec5446d","blendMode":0,"displayName":"default","isLocked":false,"name":"0f445efc-fc50-40d9-8cc5-7cf77ec5446d","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"7e8266a5-51e0-4aa3-b12d-47782980f12c","blendMode":0,"displayName":"default","isLocked":false,"name":"7e8266a5-51e0-4aa3-b12d-47782980f12c","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"QuartoCeleste",
   "nineSlice":null,
@@ -69,8 +69,8 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"f26382b3-6c2f-47bc-8ca2-c682acc23ddd","path":"sprites/QuartoCeleste/QuartoCeleste.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"738a0eef-6b4e-474d-b3bc-8ac2e6a03c7a","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"b74df850-32c4-4724-8680-ccb26581a7a6","path":"sprites/QuartoCeleste/QuartoCeleste.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"40831155-9991-4ded-9087-ee78f86ee769","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,
