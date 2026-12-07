@@ -700,24 +700,52 @@ indice_carinho = 0;
     exit;
 }
 
-// ETAPA 16 - Celeste percebe o machucado durante o carinho
+// ETAPA 16 - CELESTE PERCEBE O MACHUCADO
+
 if (etapa == 16) {
+
     global.cutscene_bloqueio = true;
 
-    // Espera o jogador fechar a mensagem atual.
     if (global.caixa_aberta) exit;
 
+    // Mostra a imagem do animal
+    if (indice_carinho == 0) {
+
+        if (!instance_exists(obj_cena_machucado)) {
+
+            instance_create_depth(
+                0, 0, -950,
+                obj_cena_machucado
+            );
+        }
+    }
+
+    // Continua os dialogos originais
     if (indice_carinho < array_length(falas_carinho)) {
-        global.caixa_texto = falas_carinho[indice_carinho];
+
+        global.caixa_texto =
+            falas_carinho[indice_carinho];
+
         indice_carinho++;
+
         global.caixa_aberta = true;
+
         exit;
     }
 
+    // Remove a imagem
+    with (obj_cena_machucado) {
+        instance_destroy();
+    }
+
+    // Continua a historia
     global.caixa_texto =
         "Celeste: Vem, vamos sair daqui. Eu vou te ajudar.";
+
     global.caixa_aberta = true;
+
     etapa = 17;
+
     exit;
 }
 

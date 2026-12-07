@@ -42,3 +42,15 @@ global.porta_alvo = noone;
 
 piscada_tempo = 0;
 piscada_duracao = 22;
+
+falas_machucado_gato = [
+    "Celeste: Meu Deus... Ele ta machucado...",
+    "Celeste: Parece que alguem fez isso com ele...",
+    "Celeste: Eu nao posso deixar ele aqui sozinho."
+];
+
+falas_machucado_cachorro = [
+    "Celeste: Meu Deus... A patinha dele ta ferida...",
+    "Celeste: Ele deve estar com muita dor...",
+    "Celeste: Eu nao posso deixar ele aqui sozinho."
+];
