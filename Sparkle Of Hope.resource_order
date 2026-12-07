@@ -129,6 +129,7 @@
     {"name":"spr_celeste_gato_colo","order":4,"path":"sprites/spr_celeste_gato_colo/spr_celeste_gato_colo.yy",},
     {"name":"spr_costas","order":1,"path":"sprites/spr_costas/spr_costas.yy",},
     {"name":"spr_crianca_1","order":39,"path":"sprites/spr_crianca_1/spr_crianca_1.yy",},
+    {"name":"spr_crianca_3","order":40,"path":"sprites/spr_crianca_3/spr_crianca_3.yy",},
     {"name":"spr_crianca_pedra","order":35,"path":"sprites/spr_crianca_pedra/spr_crianca_pedra.yy",},
     {"name":"spr_crianca","order":30,"path":"sprites/spr_crianca/spr_crianca.yy",},
     {"name":"spr_cursor_mao","order":12,"path":"sprites/spr_cursor_mao/spr_cursor_mao.yy",},

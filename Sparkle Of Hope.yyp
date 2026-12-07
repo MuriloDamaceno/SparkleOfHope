@@ -158,6 +158,7 @@
     {"id":{"name":"spr_costas","path":"sprites/spr_costas/spr_costas.yy",},},
     {"id":{"name":"spr_cozinha","path":"sprites/spr_cozinha/spr_cozinha.yy",},},
     {"id":{"name":"spr_crianca_1","path":"sprites/spr_crianca_1/spr_crianca_1.yy",},},
+    {"id":{"name":"spr_crianca_3","path":"sprites/spr_crianca_3/spr_crianca_3.yy",},},
     {"id":{"name":"spr_crianca_pedra","path":"sprites/spr_crianca_pedra/spr_crianca_pedra.yy",},},
     {"id":{"name":"spr_crianca","path":"sprites/spr_crianca/spr_crianca.yy",},},
     {"id":{"name":"spr_cursor_mao","path":"sprites/spr_cursor_mao/spr_cursor_mao.yy",},},
