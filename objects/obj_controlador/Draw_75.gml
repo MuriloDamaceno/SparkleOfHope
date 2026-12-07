@@ -269,26 +269,21 @@ else if (
 }
 
 
-// =====================================
-// 5. MOCHILA
-// =====================================
-
-if (
-    instance_exists(obj_mochila) &&
-    global.despedida_etapa == 0
-) {
+if (instance_exists(obj_mochila) &&
+    global.despedida_etapa == 0) {
 
     with (obj_mochila) {
 
-        var _s =
-            display_get_gui_height() * 0.184 /
-            sprite_get_height(spr);
+        var _s = display_get_gui_height() * 0.184
+                 / sprite_get_height(spr);
+
+        var _x = display_get_gui_height() * 0.20;
 
         if (point_in_rectangle(
             _mx, _my,
-            sprite_get_bbox_left(spr) * _s,
+            _x + sprite_get_bbox_left(spr) * _s,
             sprite_get_bbox_top(spr) * _s,
-            (sprite_get_bbox_right(spr) + 1) * _s,
+            _x + (sprite_get_bbox_right(spr) + 1) * _s,
             (sprite_get_bbox_bottom(spr) + 1) * _s
         )) {
 

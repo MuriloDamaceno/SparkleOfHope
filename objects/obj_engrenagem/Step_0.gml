@@ -1,7 +1,7 @@
 var _s = (display_get_gui_height() * 0.18)
          / sprite_get_height(spr);
 
-var _x = display_get_gui_height() * 0.20;
+var _x = 0;
 var _y = display_get_gui_height() * 0.01;
 
 var _w = sprite_get_width(spr) * _s;
