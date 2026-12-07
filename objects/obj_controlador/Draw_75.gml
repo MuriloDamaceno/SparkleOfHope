@@ -308,6 +308,35 @@ if (
 
 var _quadro = 0;
 
+// =====================================
+// CURSOR SOBRE A ENGRENAGEM
+// =====================================
+
+if (instance_exists(obj_engrenagem)) {
+
+    with (obj_engrenagem) {
+
+        var _s = (display_get_gui_height() * 0.18)
+                 / sprite_get_height(spr);
+
+        var _x = display_get_gui_height() * 0.20;
+        var _y = display_get_gui_height() * 0.01;
+
+        var _w = sprite_get_width(spr) * _s;
+        var _h = sprite_get_height(spr) * _s;
+
+        if (point_in_rectangle(
+            _mx, _my,
+            _x, _y,
+            _x + _w,
+            _y + _h
+        )) {
+
+            _sobre = true;
+        }
+    }
+}
+
 if (mouse_check_button(mb_left)) {
 
     _quadro = 2;

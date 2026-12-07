@@ -1,10 +1,11 @@
 // Tamanho da engrenagem
-var _s = (display_get_gui_height() * 0.12)
+var _s = (display_get_gui_height() * 0.18)
          / sprite_get_height(spr);
 
 // Posicao ao lado da mochila
 var _x = display_get_gui_height() * 0.20;
-var _y = display_get_gui_height() * 0.03;
+var _y = display_get_gui_height() * -0.02;
+
 
 // Desenha a engrenagem
 draw_sprite_ext(
