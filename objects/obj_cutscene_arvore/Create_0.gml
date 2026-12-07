@@ -1,8 +1,5 @@
 /// OBJ_CUTSCENE_ARVORE - CREATE
 
-// Usa coordenadas de tela para a interface desta cena.
-display_set_gui_maximise();
-
 etapa = 0;
 tempo_espera = 0;
 
