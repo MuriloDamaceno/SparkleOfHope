@@ -700,7 +700,9 @@ indice_carinho = 0;
     exit;
 }
 
+// =====================================
 // ETAPA 16 - CELESTE PERCEBE O MACHUCADO
+// =====================================
 
 if (etapa == 16) {
 
@@ -708,19 +710,53 @@ if (etapa == 16) {
 
     if (global.caixa_aberta) exit;
 
-    // Mostra a imagem do animal
     if (indice_carinho == 0) {
 
         if (!instance_exists(obj_cena_machucado)) {
 
+            var _bichinho = instance_find(obj_bichinho, 0);
+
+            // Dialogos do gato
+            if (_bichinho.animal == 1) {
+
+                falas_carinho = [
+                    "Ao acariciar o gato, você percebe um corte em suas costas.",
+                    "Celeste: Meu Deus... O que aconteceu com você?",
+                    "Celeste: Deve estar doendo muito...",
+                    "Celeste: Calma, não vou tocar aí.",
+                    "Você acaricia delicadamente a testa do gatinho."
+                ];
+
+            } else {
+
+                // Dialogos do cachorro
+                falas_carinho = [
+                    "Você percebe que o cachorro evita apoiar uma das patas no chão.",
+                    "Celeste: Espera... Sua patinha está queimada?",
+                    "Celeste: Meu Deus... Será que alguém fez isso com você?",
+                    "Celeste: Calma, eu não vou machucar você.",
+                    "Você acaricia cuidadosamente a cabeça do cachorro."
+                ];
+            }
+
+            // Mostra a imagem do animal
             instance_create_depth(
                 0, 0, -950,
                 obj_cena_machucado
             );
+
+            tempo_machucado = 0;
+        }
+
+        // Espera 3 segundos sem dialogo
+        tempo_machucado++;
+
+        if (tempo_machucado < game_get_speed(gamespeed_fps) * 3) {
+            exit;
         }
     }
 
-    // Continua os dialogos originais
+    // Mostra os dialogos
     if (indice_carinho < array_length(falas_carinho)) {
 
         global.caixa_texto =
@@ -738,7 +774,7 @@ if (etapa == 16) {
         instance_destroy();
     }
 
-    // Continua a historia
+    // Continua a historia normalmente
     global.caixa_texto =
         "Celeste: Vem, vamos sair daqui. Eu vou te ajudar.";
 
