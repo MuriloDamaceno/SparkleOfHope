@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"Sparkle Of Hope",
-    "path":"Sparkle Of Hope.yyp",
+    "name":"beco",
+    "path":"folders/beco.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

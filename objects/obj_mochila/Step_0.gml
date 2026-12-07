@@ -1,5 +1,5 @@
 if (scr_pausa_ativa()) exit;
-if (instance_exists(obj_cutscene_beco)) exit;
+if (global.cutscene_bloqueio || global.caixa_aberta) exit;
 if (global.despedida_etapa > 0) exit;
 
 var _s = (display_get_gui_height() * 0.184)

@@ -10,6 +10,8 @@
   },
   "defaultScriptType":1,
   "Folders":[
+    {"$GMFolder":"","%Name":"Salas","folderPath":"folders/Salas.yy","name":"Salas","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Cena da árvore","folderPath":"folders/Cena da árvore.yy","name":"Cena da árvore","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Auxiliares","folderPath":"folders/Auxiliares.yy","name":"Auxiliares","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"beco","folderPath":"folders/beco.yy","name":"beco","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"biblioteca","folderPath":"folders/biblioteca.yy","name":"biblioteca","resourceType":"GMFolder","resourceVersion":"2.0",},

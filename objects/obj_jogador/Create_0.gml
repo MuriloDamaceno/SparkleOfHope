@@ -114,20 +114,57 @@ if (room == rm_beco_interno) {
     floor_top = 119;
 }
 
-// Verifica a posição onde a Celeste quer pisar.	
+// A validação é compartilhada pelo teclado e pelo clique no chão.
 pode_pisar = function(_x, _y) {
+    if (_x < 8 || _x > room_width - 8 || _y < floor_top || _y > room_height - 3) {
+        return false;
+    }
+
+    if (room == biblioteca) {
+        // As estantes e o balcão devem bloquear os pés no chão.
+        var _meia_largura = max(2, 4 * escala);
+        if (collision_rectangle(
+            _x - _meia_largura, _y - 3, _x + _meia_largura, _y - 1,
+            obj_limite, false, true
+        ) != noone) return false;
+
+        return !place_meeting(_x, _y, obj_hope);
+    }
+
+    if (room == rm_patio) {
+        // Contorno da casa, da escada, do muro e da calçada.
+        var _limite_fundo = 68;
+        if (_x <= 177) {
+            _limite_fundo = 150;
+        } else if (_x <= 220) {
+            _limite_fundo = 116;
+        } else if (_x <= 414) {
+            _limite_fundo = 127;
+        } else if (_x < 460) {
+            _limite_fundo = lerp(120, 68, (_x - 414) / 46);
+        }
+
+        if (_y < _limite_fundo) return false;
+    }
+
+    if (room == rm_rua && _y < 109) {
+        // A lateral do supermercado se alarga até a base do prédio.
+        var _parede_mercado = lerp(180, 196, clamp((_y - 68) / 40, 0, 1));
+        if (_x + 4 >= _parede_mercado) return false;
+    }
+
     if (place_meeting(_x, _y, obj_solido)) return false;
-	if (room == rua_beco) {
-    var _total = instance_number(obj_andante);
 
-    for (var i = 0; i < _total; i++) {
-        var _andante = instance_find(obj_andante, i);
-
-        if (scr_pes_se_encostam(id, _x - x, _y - y, _andante)) {
-            return false;
+    if (room == rua_beco) {
+        var _total = instance_number(obj_andante);
+        for (var i = 0; i < _total; i++) {
+            var _andante = instance_find(obj_andante, i);
+            if (scr_pes_se_encostam(id, _x - x, _y - y, _andante)) {
+                return false;
+            }
         }
     }
-}
+
     if (room != rm_beco_interno) return true;
 
     // Área ocupada pelos pés da Celeste.

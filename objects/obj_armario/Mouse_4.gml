@@ -1,4 +1,4 @@
-show_debug_message("MOUSE_53 disparou - mouse_x=" + string(mouse_x) + " mouse_y=" + string(mouse_y));
+if (scr_pausa_ativa(true)) exit;
 
 if (global.caixa_aberta) {
     global.caixa_aberta = false;

@@ -1,3 +1,5 @@
+if (scr_pausa_ativa(true)) exit;
+
 if (!instance_exists(obj_jogador)) exit;
 if (global.caixa_aberta || instance_exists(Obj_inventario)) exit;
 if (variable_global_exists("cutscene_bloqueio") && global.cutscene_bloqueio) exit;

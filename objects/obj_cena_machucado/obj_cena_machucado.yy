@@ -9,8 +9,8 @@
   "name":"obj_cena_machucado",
   "overriddenProperties":[],
   "parent":{
-    "name":"Sparkle Of Hope",
-    "path":"Sparkle Of Hope.yyp",
+    "name":"beco",
+    "path":"folders/beco.yy",
   },
   "parentObjectId":null,
   "persistent":false,

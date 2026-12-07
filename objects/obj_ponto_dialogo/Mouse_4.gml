@@ -1,5 +1,6 @@
-
 /// OBJ_PONTO_DIALOGO - LEFT PRESSED
+
+if (scr_pausa_ativa(true)) exit;
 
 if (global.caixa_aberta || instance_exists(Obj_inventario)) {
     exit;

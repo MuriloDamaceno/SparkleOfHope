@@ -194,20 +194,8 @@ if (
         // COMPLETA AS LETRAS ANTES DE AVANCAR
         // =====================================
 
-        if (
-            (
-                global.despedida_etapa > 0 ||
-                global.hope_conversa_ativa ||
-                global.npc_beco_ativo ||
-                global.lia_ativa
-            ) &&
-            letras_visiveis <
-            string_length(global.caixa_texto)
-        ) {
-
-            letras_visiveis =
-                string_length(global.caixa_texto);
-
+        if (letras_visiveis < string_length(global.caixa_texto)) {
+            letras_visiveis = string_length(global.caixa_texto);
         }
 
         // =====================================

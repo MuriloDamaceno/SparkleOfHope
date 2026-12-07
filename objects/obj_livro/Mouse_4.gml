@@ -1,3 +1,4 @@
+if (scr_pausa_ativa(true)) exit;
 
 if (visible && !global.caixa_aberta) {
 

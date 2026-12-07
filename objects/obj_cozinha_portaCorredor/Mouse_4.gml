@@ -1,3 +1,5 @@
+if (scr_pausa_ativa(true)) exit;
+
 var _dist = point_distance(x, y, obj_jogador.x, obj_jogador.y);
 
 // onde o jogador vai nascer no corredor (em frente à porta da cozinha)

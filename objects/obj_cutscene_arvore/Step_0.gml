@@ -259,7 +259,7 @@ if (etapa == 9) {
     if (_celeste == noone || _gato == noone) exit;
 
     // Posicao onde Celeste deve parar
-    var _destino_x = _gato.x + 5;
+    var _destino_x = (_gato.bbox_left + _gato.bbox_right) / 2;
     var _destino_y = _gato.y + 100;
 
     // Velocidade da caminhada
@@ -363,6 +363,10 @@ if (etapa == 12) {
 
         var _celeste = instance_find(obj_celeste_cutscene, 0);
 
+        var _centro_bracos = (sprite_get_bbox_left(spr_celeste_bracos)
+            + sprite_get_bbox_right(spr_celeste_bracos)) / 2;
+        _celeste.x += (sprite_get_xoffset(spr_celeste_bracos) - _centro_bracos)
+            * _celeste.image_xscale;
         _celeste.sprite_index = spr_celeste_bracos;
         _celeste.image_speed = 0;
         _celeste.image_index = 0;

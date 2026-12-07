@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_pes_se_encostam",
   "parent":{
-    "name":"Sparkle Of Hope",
-    "path":"Sparkle Of Hope.yyp",
+    "name":"Auxiliares",
+    "path":"folders/Auxiliares.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

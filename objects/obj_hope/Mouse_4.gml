@@ -1,5 +1,6 @@
-
 /// LEFT PRESSED - HOPE
+
+if (scr_pausa_ativa(true)) exit;
 
 // Bloqueios
 if (global.caixa_aberta) exit;

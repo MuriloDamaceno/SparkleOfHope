@@ -1,5 +1,6 @@
-
 /// SAIDA DO BECO PARA FORA DA BIBLIOTECA
+
+if (scr_pausa_ativa(true)) exit;
 
 // Nao funciona durante dialogos ou inventario
 if (global.caixa_aberta || instance_exists(Obj_inventario)) {

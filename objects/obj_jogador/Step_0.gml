@@ -115,7 +115,7 @@ if (room == rm_rua) {
 
                     global.caixa_aberta = true;
                     global.caixa_texto =
-                        "Ei, não posso ir por aqui. . .";
+                        "Ei, não posso ir por aqui...";
 
                     image_speed = 0;
                     image_index = 0;
@@ -140,187 +140,56 @@ if (room == rm_rua) {
 var _y_antes_de_andar = y;
 var _moving = false;
 
-var _kb_input =
-    keyboard_check(vk_right) ||
-    keyboard_check(vk_left) ||
-    keyboard_check(vk_up) ||
-    keyboard_check(vk_down) ||
-    keyboard_check(ord("D")) ||
-    keyboard_check(ord("A")) ||
-    keyboard_check(ord("W")) ||
-    keyboard_check(ord("S"));
+var _direita = keyboard_check(vk_right) || keyboard_check(ord("D"));
+var _esquerda = keyboard_check(vk_left) || keyboard_check(ord("A"));
+var _cima = keyboard_check(vk_up) || keyboard_check(ord("W"));
+var _baixo = keyboard_check(vk_down) || keyboard_check(ord("S"));
 
-if (_kb_input) {
+var _passo_x = 0;
+var _passo_y = 0;
+
+if (_direita || _esquerda || _cima || _baixo) {
     has_target = false;
-}
-var _horizontal =
-    (keyboard_check(vk_right) || keyboard_check(ord("D"))) -
-    (keyboard_check(vk_left)  || keyboard_check(ord("A")));
+    stuck_timer = 0;
 
-var _vertical =
-    (keyboard_check(vk_down) || keyboard_check(ord("S"))) -
-    (keyboard_check(vk_up)   || keyboard_check(ord("W")));
-
-var _passo_tecla = (_horizontal != 0 && _vertical != 0)
-    ? spd / sqrt(2)
-    : spd;
-
-
-// =====================================
-// DIREITA
-// =====================================
-
-if (
-    keyboard_check(vk_right) ||
-    keyboard_check(ord("D"))
-) {
-
-    if (pode_pisar(x + spd, y)) {
-        x += spd;
+    var _horizontal = _direita - _esquerda;
+    var _vertical = _baixo - _cima;
+    var _passo = (_horizontal != 0 && _vertical != 0) ? spd / sqrt(2) : spd;
+    _passo_x = _horizontal * _passo;
+    _passo_y = _vertical * _passo;
+} else if (has_target) {
+    var _dist = point_distance(x, y, target_x, target_y);
+    if (_dist > 0) {
+        // Limita o último passo à distância que falta até o clique.
+        var _passo = min(spd, _dist);
+        _passo_x = (target_x - x) / _dist * _passo;
+        _passo_y = (target_y - y) / _dist * _passo;
     }
+}
 
+var _proximo_x = clamp(x + _passo_x, 8, room_width - 8);
+var _andou_x = _passo_x != 0 && _proximo_x != x && pode_pisar(_proximo_x, y);
+if (_andou_x) x = _proximo_x;
+
+var _proximo_y = clamp(y + _passo_y, floor_top, room_height - 3);
+var _andou_y = _passo_y != 0 && _proximo_y != y && pode_pisar(x, _proximo_y);
+if (_andou_y) y = _proximo_y;
+
+_moving = _andou_x || _andou_y;
+
+if (_passo_y != 0 && (!_andou_x || abs(_passo_y) >= abs(_passo_x))) {
+    sprite_index = (_passo_y < 0) ? spr_costas : spr_frente;
+    image_xscale = escala;
+} else if (_passo_x != 0) {
     sprite_index = spr_perfil;
-    image_xscale = escala;
-    _moving = true;
+    image_xscale = sign(_passo_x) * escala;
 }
 
-
-// =====================================
-// ESQUERDA
-// =====================================
-
-if (
-    keyboard_check(vk_left) ||
-    keyboard_check(ord("A"))
-) {
-
-    if (pode_pisar(x - spd, y)) {
-        x -= spd;
-    }
-
-    sprite_index = spr_perfil;
-    image_xscale = -escala;
-    _moving = true;
-}
-
-
-// =====================================
-// CIMA
-// =====================================
-
-if (
-    keyboard_check(vk_up) ||
-    keyboard_check(ord("W"))
-) {
-
-    if (pode_pisar(x, y - spd)) {
-        y -= spd;
-    }
-
-    sprite_index = spr_costas;
-    image_xscale = escala;
-    _moving = true;
-}
-
-
-// =====================================
-// BAIXO
-// =====================================
-
-if (
-    keyboard_check(vk_down) ||
-    keyboard_check(ord("S"))
-) {
-
-    if (pode_pisar(x, y + spd)) {
-        y += spd;
-    }
-
-    sprite_index = spr_frente;
-    image_xscale = escala;
-    _moving = true;
-}
-
-
-// =====================================
-// MOVIMENTACAO PELO MOUSE
-// =====================================
-
-if (!_kb_input && has_target) {
-
-    var _dist = point_distance(
-        x, y, target_x, target_y
-    );
-
-    if (_dist > spd) {
-
-        var _dx = sign(target_x - x);
-        var _dy = sign(target_y - y);
-        var _moved = false;
-
-        if (_dx != 0) {
-
-            var _next_x = x + (target_x - x) / _dist * spd;
-
-            if (
-                _next_x >= 8 &&
-                _next_x <= room_width - 8 &&
-                pode_pisar(_next_x, y)
-            ) {
-                x = _next_x;
-                _moved = true;
-            }
-        }
-
-        if (_dy != 0) {
-
-            var _next_y = y + _dy * spd;
-
-            if (
-                _next_y >= floor_top &&
-                _next_y <= room_height - 3 &&
-                pode_pisar(x, _next_y)
-            ) {
-                y = _next_y;
-                _moved = true;
-            }
-        }
-
-        if (_moved) {
-
-            if (
-                abs(_dx) > 0 &&
-                abs(target_x - x) >= abs(target_y - y)
-            ) {
-
-                sprite_index = spr_perfil;
-                image_xscale = _dx * escala;
-
-            } else if (_dy != 0) {
-
-                sprite_index = (_dy < 0)
-                    ? spr_costas
-                    : spr_frente;
-
-                image_xscale = escala;
-            }
-
-            _moving = true;
-            stuck_timer = 0;
-
-        } else {
-
-            stuck_timer++;
-        }
-
-        if (stuck_timer > 10) {
-            has_target = false;
-            stuck_timer = 0;
-        }
-
-    } else {
-
+if (has_target) {
+    stuck_timer = _moving ? 0 : stuck_timer + 1;
+    if (point_distance(x, y, target_x, target_y) < 0.01 || stuck_timer > 10) {
         has_target = false;
+        stuck_timer = 0;
     }
 }
 
@@ -332,8 +201,7 @@ if (!_kb_input && has_target) {
 x = clamp(x, 8, room_width - 8);
 y = clamp(y, floor_top, room_height - 3);
 
-// Saida pelo centro da borda inferior do beco
-// Saída do beco: alinhada com o caminho da cutscene
+// Saída do beco alinhada com o caminho da cutscene
 if (room == rm_beco_interno) {
     var _centro_saida = 158;
     var _na_passagem = abs(x - _centro_saida) <= 25;

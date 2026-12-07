@@ -9,8 +9,8 @@
   "name":"obj_cutscene_arvore",
   "overriddenProperties":[],
   "parent":{
-    "name":"Sparkle Of Hope",
-    "path":"Sparkle Of Hope.yyp",
+    "name":"Cena da árvore",
+    "path":"folders/Cena da árvore.yy",
   },
   "parentObjectId":null,
   "persistent":false,

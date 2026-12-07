@@ -23,7 +23,10 @@ if (
     global.lia_concluida &&
     global.npc_beco_concluido &&
     !global.cutscene_iniciada &&
-    !global.caixa_aberta
+    !global.cutscene_bloqueio &&
+    !global.caixa_aberta &&
+    !instance_exists(Obj_inventario) &&
+    !scr_pausa_ativa()
 ) {
 
     // Impede que aconteca duas vezes
