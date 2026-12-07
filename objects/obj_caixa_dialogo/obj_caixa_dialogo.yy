@@ -32,8 +32,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_caixa_dialogo",
-    "path":"sprites/spr_caixa_dialogo/spr_caixa_dialogo.yy",
+    "name":"Sprite60",
+    "path":"sprites/Sprite60/Sprite60.yy",
   },
   "spriteMaskId":null,
   "visible":true,
