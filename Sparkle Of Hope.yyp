@@ -51,6 +51,7 @@
     {"id":{"name":"obj_cama","path":"objects/obj_cama/obj_cama.yy",},},
     {"id":{"name":"obj_carro","path":"objects/obj_carro/obj_carro.yy",},},
     {"id":{"name":"obj_celeste_cutscene","path":"objects/obj_celeste_cutscene/obj_celeste_cutscene.yy",},},
+    {"id":{"name":"obj_cena_machucado","path":"objects/obj_cena_machucado/obj_cena_machucado.yy",},},
     {"id":{"name":"obj_cerca","path":"objects/obj_cerca/obj_cerca.yy",},},
     {"id":{"name":"obj_controlador","path":"objects/obj_controlador/obj_controlador.yy",},},
     {"id":{"name":"obj_corredor_mesa","path":"objects/obj_corredor_mesa/obj_corredor_mesa.yy",},},
