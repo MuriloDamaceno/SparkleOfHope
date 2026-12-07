@@ -58,7 +58,7 @@ if (
             global.despedida_etapa = 4;
 
             global.caixa_texto =
-                "Ué, ela não deve ter me escutado. . ";
+                "Ué, ela não deve ter me escutado...";
 
             letras_visiveis = 0;
             ultimo_texto = "";
@@ -177,61 +177,17 @@ if (
     mouse_check_button_pressed(mb_left)
 ) {
 
-    var _gui_w = display_get_gui_width();
-    var _gui_h = display_get_gui_height();
-
-    var _escala = clamp(
-        floor(_gui_h / 200), 1, 6
-    );
-
-    // Largura da caixa
-    var _largura_extra = 1.35;
-
-    if (
-        global.hope_conversa_ativa ||
-        global.lia_ativa
-    ) {
-
-        _largura_extra = 1.80;
-    }
-
-    // Altura da caixa
-    var _altura_extra = 1.0;
-
-    if (global.lia_ativa) {
-
-        _altura_extra = 1.4;
-
-    }
-    else if (global.hope_conversa_ativa) {
-
-        _altura_extra = 1.3;
-    }
-
-    var _box_w =
-        sprite_width * _escala * _largura_extra;
-
-    var _box_h =
-        sprite_height * _escala * _altura_extra;
-
-    var _box_x = floor(
-        (_gui_w - _box_w) / 2
-    );
-
-    var _box_y = floor(
-        _gui_h - _box_h - 4 * _escala
-    );
-
+    var _layout = obter_layout_dialogo();
     var _mx = device_mouse_x_to_gui(0);
     var _my = device_mouse_y_to_gui(0);
 
     if (point_in_rectangle(
         _mx,
         _my,
-        _box_x,
-        _box_y,
-        _box_x + _box_w,
-        _box_y + _box_h
+        _layout.x,
+        _layout.y,
+        _layout.x + _layout.largura,
+        _layout.y + _layout.altura
     )) {
 
         // =====================================
