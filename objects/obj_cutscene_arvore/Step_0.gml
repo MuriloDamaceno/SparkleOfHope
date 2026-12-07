@@ -1,5 +1,19 @@
 /// OBJ_CUTSCENE_ARVORE - STEP
 
+// Enquadra a sala usando o mesmo fator nos dois eixos da tela.
+var _janela_w = window_get_width();
+var _janela_h = window_get_height();
+if (surface_exists(application_surface) && _janela_w > 0 && _janela_h > 0) {
+    var _superficie_w = surface_get_width(application_surface);
+    var _superficie_h = surface_get_height(application_surface);
+    var _escala = min(_janela_w / room_width, _janela_h / room_height);
+
+    view_wport[0] = round(room_width * _escala * _superficie_w / _janela_w);
+    view_hport[0] = round(room_height * _escala * _superficie_h / _janela_h);
+    view_xport[0] = floor((_superficie_w - view_wport[0]) / 2);
+    view_yport[0] = floor((_superficie_h - view_hport[0]) / 2);
+}
+
 if (!instance_exists(obj_celeste_cutscene)) exit;
 
 
