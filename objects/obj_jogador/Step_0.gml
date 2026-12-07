@@ -1,3 +1,21 @@
+// Bloqueio durante o menu de pausa
+if (scr_pausa_ativa()) {
+
+    has_target = false;
+
+    global.indo_para_porta = false;
+    global.porta_alvo = noone;
+
+    image_speed = 0;
+    image_index = 0;
+
+    if (passo_som_id != -1) {
+        audio_stop_sound(passo_som_id);
+        passo_som_id = -1;
+    }
+
+    exit;
+}
 
 // =====================================
 // BLOQUEIO DURANTE CUTSCENE

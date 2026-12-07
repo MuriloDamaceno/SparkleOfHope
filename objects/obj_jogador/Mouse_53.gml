@@ -1,3 +1,4 @@
+if (scr_pausa_ativa(true)) exit;
 
 if (
     variable_global_exists("cutscene_bloqueio") &&

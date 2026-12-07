@@ -1,3 +1,4 @@
+if (scr_pausa_ativa()) exit;
 if (instance_exists(obj_cutscene_beco)) exit;
 if (global.despedida_etapa > 0) exit;
 
