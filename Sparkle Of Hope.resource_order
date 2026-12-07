@@ -155,6 +155,7 @@
     {"name":"spr_patio","order":3,"path":"sprites/spr_patio/spr_patio.yy",},
     {"name":"spr_perfil","order":2,"path":"sprites/spr_perfil/spr_perfil.yy",},
     {"name":"spr_ruabeco_depois","order":17,"path":"sprites/spr_ruabeco_depois/spr_ruabeco_depois.yy",},
+    {"name":"spr_ruabeco_pos_resgate","order":20,"path":"sprites/spr_ruabeco_pos_resgate/spr_ruabeco_pos_resgate.yy",},
     {"name":"spr_ruabeco","order":5,"path":"sprites/spr_ruabeco/spr_ruabeco.yy",},
     {"name":"spr_titulo","order":10,"path":"sprites/spr_titulo/spr_titulo.yy",},
     {"name":"Sprite17","order":6,"path":"sprites/Sprite17/Sprite17.yy",},

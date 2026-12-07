@@ -5,6 +5,7 @@ global.volume_sfx = 1;
 // Estado do painel de opções
 global.opcoes_aberta = false;
 global.cutscene_bloqueio = false;
+global.resgate_arvore_concluido = false;
 
  if (audio_exists(mus_tema)) {
      global.music_id = audio_play_sound(mus_tema, 1, true, global.volume_musica); }

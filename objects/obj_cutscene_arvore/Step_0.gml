@@ -915,6 +915,7 @@ if (etapa == 30) {
 
         // Impede que a cutscene aconteca novamente
         global.cutscene_arvore_feita = true;
+        global.resgate_arvore_concluido = true;
 
         // Retorna ao local onde Celeste estava
         global.spawn_room = rua_beco;
